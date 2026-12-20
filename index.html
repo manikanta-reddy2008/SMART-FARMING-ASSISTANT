@@ -1,0 +1,966 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Farming Nexus | Dashboard</title>
+
+    <meta name="description"
+        content="Smart Farming Nexus - A smart agriculture monitoring and irrigation simulation dashboard.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="dashboard-style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-seedling"></i>
+            </div>
+
+            <div class="brand-text">
+                <h2>Smart Farming</h2>
+                <span>NEXUS PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="nav-links">
+            <a href="#overview" class="active">
+                <i class="fa-solid fa-house"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="#sensors">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Live Sensors</span>
+            </a>
+
+            <a href="#irrigation">
+                <i class="fa-solid fa-droplet"></i>
+                <span>Irrigation</span>
+            </a>
+
+            <a href="#npk">
+                <i class="fa-solid fa-flask"></i>
+                <span>Soil NPK Monitoring</span>
+            </a>
+
+            <a href="#disease">
+                <i class="fa-solid fa-leaf"></i>
+                <span>Paddy Disease Detection</span>
+            </a>
+
+            <a href="#growth">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Plant Growth Monitoring</span>
+            </a>
+
+            <a href="#environment">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Environmental Monitoring</span>
+            </a>
+
+            <a href="#virtualFarm">
+                <i class="fa-solid fa-cubes"></i>
+                <span>3D Virtual Farm</span>
+            </a>
+
+            <a href="#alerts">
+                <i class="fa-solid fa-bell"></i>
+                <span>Smart Alert Centre</span>
+            </a>
+
+            <a href="#analytics">
+                <i class="fa-solid fa-chart-area"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="#reports">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports & History</span>
+            </a>
+
+            <a href="#about">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About System</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-indicator"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Simulation active</small>
+                </div>
+            </div>
+
+            <p>SMART FARMING NEXUS</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Open navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <p class="breadcrumb">SMART FARMING / DASHBOARD</p>
+                    <h1>Farm Overview</h1>
+                    <p class="topbar-subtitle">
+                        Monitor your farm and manage irrigation intelligently.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="live-status">
+                    <span class="live-dot"></span>
+                    LIVE DEMO
+                </div>
+
+                <div class="date-display">
+                    <i class="fa-regular fa-clock"></i>
+                    <span id="lastUpdate">Waiting for update...</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+
+        <section class="hero-section" id="overview">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <i class="fa-solid fa-leaf"></i>
+                    INTELLIGENT AGRICULTURE
+                </div>
+
+                <h2>
+                    Grow Smarter.<br>
+                    <span>Farm Better.</span>
+                </h2>
+
+                <p>
+                    Your smart farming control center.
+                    Monitor environmental conditions, track soil moisture,
+                    and manage virtual irrigation from one dashboard.
+                </p>
+
+                <a href="#sensors" class="hero-button">
+                    Explore Dashboard
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <div class="hero-small-circle circle-one"></div>
+                <div class="hero-small-circle circle-two"></div>
+            </div>
+
+        </section>
+
+
+        <!-- SENSOR DASHBOARD -->
+
+        <section class="section" id="sensors">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">REAL-TIME MONITORING</span>
+                    <h2>Field Dashboard</h2>
+                    <p>Current environmental readings from your virtual farm.</p>
+                </div>
+
+                <div class="section-live">
+                    <span class="live-dot"></span>
+                    Monitoring Active
+                </div>
+            </div>
+
+
+            <div class="sensor-grid">
+
+                <!-- MOISTURE -->
+
+                <div class="sensor-card moisture-card">
+
+                    <div class="sensor-card-top">
+                        <div class="sensor-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <span class="sensor-tag">SOIL SENSOR</span>
+                    </div>
+
+                    <h3>Soil Moisture</h3>
+
+                    <div class="sensor-reading">
+                        <span id="moisture">48%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="moistureBar"
+                            style="width:48%"></div>
+                    </div>
+
+                    <p class="sensor-description" id="moistureDescription">
+                        Soil moisture is moderate
+                    </p>
+
+                </div>
+
+
+                <!-- TEMPERATURE -->
+
+                <div class="sensor-card temperature-card">
+
+                    <div class="sensor-card-top">
+                        <div class="sensor-icon">
+                            <i class="fa-solid fa-temperature-half"></i>
+                        </div>
+                        <span class="sensor-tag">CLIMATE SENSOR</span>
+                    </div>
+
+                    <h3>Temperature</h3>
+
+                    <div class="sensor-reading">
+                        <span id="temperature">29.5°C</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="temperatureBar"
+                            style="width:49%"></div>
+                    </div>
+
+                    <p class="sensor-description">
+                        Ambient temperature
+                    </p>
+
+                </div>
+
+
+                <!-- HUMIDITY -->
+
+                <div class="sensor-card humidity-card">
+
+                    <div class="sensor-card-top">
+                        <div class="sensor-icon">
+                            <i class="fa-solid fa-cloud"></i>
+                        </div>
+                        <span class="sensor-tag">AIR SENSOR</span>
+                    </div>
+
+                    <h3>Air Humidity</h3>
+
+                    <div class="sensor-reading">
+                        <span id="humidity">56%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="humidityBar"
+                            style="width:56%"></div>
+                    </div>
+
+                    <p class="sensor-description">
+                        Atmospheric humidity
+                    </p>
+
+                </div>
+
+
+                <!-- PUMP -->
+
+                <div class="sensor-card pump-card">
+
+                    <div class="sensor-card-top">
+                        <div class="sensor-icon">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+                        <span class="sensor-tag">IRRIGATION</span>
+                    </div>
+
+                    <h3>Water Pump</h3>
+
+                    <div class="sensor-reading pump-reading">
+                        <span id="pumpStatus">OFF</span>
+                    </div>
+
+                    <div class="pump-indicator">
+                        <span class="pump-dot" id="pumpDot"></span>
+                        <span id="pumpDescription">
+                            Virtual pump is stopped
+                        </span>
+                    </div>
+
+                    <p class="sensor-description">
+                        Virtual pump status
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIMULATION CONTROLS -->
+
+        <section class="section control-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">SENSOR MANAGEMENT</span>
+                    <h2>Simulation Controls</h2>
+                    <p>Choose how your virtual farm readings are updated.</p>
+                </div>
+            </div>
+
+
+            <div class="control-panel">
+
+                <div class="mode-header">
+
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-sliders"></i>
+                            Operating Mode
+                        </h3>
+
+                        <p>
+                            Switch between automatic simulation and manual control.
+                        </p>
+                    </div>
+
+                    <div class="mode-buttons">
+
+                        <button class="mode-button active"
+                            id="autoMode" type="button">
+                            <i class="fa-solid fa-rotate"></i>
+                            Auto Simulation
+                        </button>
+
+                        <button class="mode-button"
+                            id="manualMode" type="button">
+                            <i class="fa-solid fa-hand"></i>
+                            Manual Control
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mode-information" id="modeInformation">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>
+                        Automatic mode is active. Sensor values will update
+                        periodically in this demo.
+                    </span>
+                </div>
+
+
+                <div class="sliders-heading">
+                    <h3>Manual Sensor Adjustment</h3>
+                    <span>Use sliders in Manual Control mode</span>
+                </div>
+
+
+                <div class="sensor-controls">
+
+                    <div class="control-card">
+
+                        <div class="control-card-heading">
+                            <label for="moistureControl">
+                                <i class="fa-solid fa-droplet"></i>
+                                Soil Moisture
+                            </label>
+                            <strong id="moistureControlValue">48%</strong>
+                        </div>
+
+                        <input type="range" id="moistureControl"
+                            min="0" max="100" value="48" step="1">
+
+                        <div class="range-labels">
+                            <span>0%</span>
+                            <span>100%</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="control-card">
+
+                        <div class="control-card-heading">
+                            <label for="temperatureControl">
+                                <i class="fa-solid fa-temperature-half"></i>
+                                Temperature
+                            </label>
+                            <strong id="temperatureControlValue">29.5°C</strong>
+                        </div>
+
+                        <input type="range" id="temperatureControl"
+                            min="10" max="50" value="29.5" step="0.5">
+
+                        <div class="range-labels">
+                            <span>10°C</span>
+                            <span>50°C</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="control-card">
+
+                        <div class="control-card-heading">
+                            <label for="humidityControl">
+                                <i class="fa-solid fa-cloud"></i>
+                                Air Humidity
+                            </label>
+                            <strong id="humidityControlValue">56%</strong>
+                        </div>
+
+                        <input type="range" id="humidityControl"
+                            min="0" max="100" value="56" step="1">
+
+                        <div class="range-labels">
+                            <span>0%</span>
+                            <span>100%</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <p class="control-note">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Manual mode allows sensor adjustment. Irrigation automation
+                    remains active in both operating modes.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- IRRIGATION -->
+
+        <section class="section" id="irrigation">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">SMART WATER MANAGEMENT</span>
+                    <h2>Irrigation Control</h2>
+                    <p>Manage the virtual irrigation system.</p>
+                </div>
+            </div>
+
+
+            <div class="irrigation-grid">
+
+                <div class="panel irrigation-panel">
+
+                    <div class="panel-heading">
+
+                        <div class="panel-icon">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+
+                        <div>
+                            <h3>Automatic Irrigation</h3>
+                            <p>Moisture-based pump automation</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="threshold-area">
+
+                        <div class="threshold-heading">
+                            <label for="threshold">Moisture Threshold</label>
+                            <strong id="thresholdValue">30%</strong>
+                        </div>
+
+                        <input type="range" id="threshold"
+                            min="10" max="80" value="30" step="1">
+
+                        <div class="range-labels">
+                            <span>10%</span>
+                            <span>80%</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="irrigation-message" id="irrigationMessage">
+                        Soil moisture is sufficient.
+                    </div>
+
+
+                    <div class="automation-rule">
+                        <i class="fa-solid fa-robot"></i>
+                        <span>
+                            The virtual pump turns ON when soil moisture
+                            reaches or falls below the selected threshold,
+                            in both AUTO and MANUAL sensor modes.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="panel pump-control-panel">
+
+                    <div class="panel-heading">
+
+                        <div class="panel-icon">
+                            <i class="fa-solid fa-faucet-drip"></i>
+                        </div>
+
+                        <div>
+                            <h3>Virtual Pump Control</h3>
+                            <p>Monitor pump activity</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="pump-control-status">
+
+                        <div>
+                            <span class="small-label">PUMP STATUS</span>
+                            <h2 id="controlPumpStatus">OFF</h2>
+                        </div>
+
+                        <div class="large-pump-icon">
+                            <i class="fa-solid fa-water"></i>
+                        </div>
+
+                    </div>
+
+
+                    <button class="pump-button" id="pumpButton"
+                        type="button" disabled>
+                        <i class="fa-solid fa-power-off"></i>
+                        Automatic Pump Control
+                    </button>
+
+                    <p class="pump-help">
+                        Pump operation is controlled automatically by
+                        the soil moisture threshold.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GROUNDWATER STATUS -->
+
+        <section class="section" id="waterResources">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">RESOURCE MONITORING</span>
+                    <h2>Groundwater Resources</h2>
+                    <p>Constant groundwater reference level for this simulation.</p>
+                </div>
+            </div>
+
+
+            <div class="water-grid">
+
+                <div class="panel water-card">
+
+                    <div class="water-icon">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+
+                    <div>
+                        <p>Groundwater Level</p>
+                        <h2 id="waterLevel">75%</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="panel water-card">
+
+                    <div class="water-icon">
+                        <i class="fa-solid fa-gears"></i>
+                    </div>
+
+                    <div>
+                        <p>Operating Mode</p>
+                        <h2 id="currentMode">AUTO</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="panel water-card">
+
+                    <div class="water-icon">
+                        <i class="fa-solid fa-power-off"></i>
+                    </div>
+
+                    <div>
+                        <p>Virtual Pump</p>
+                        <h2 id="waterPumpStatus">OFF</h2>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- PADDY SOIL NPK MONITORING -->
+        <section class="section" id="npk">
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">SOIL NUTRIENT MONITORING</span>
+                    <h2>Paddy Soil NPK Status</h2>
+                    <p>Illustrative nutrient readings for the virtual paddy field.</p>
+                </div>
+                <div class="section-live"><span class="live-dot"></span> Demo readings</div>
+            </div>
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-leaf"></i></div><span class="sensor-tag">NUTRIENT</span></div>
+                    <h3>Nitrogen (N)</h3><div class="sensor-reading"><span id="nitrogenValue">42 ppm</span></div>
+                    <p class="sensor-description">Supports leaf and stem growth.</p>
+                </div>
+                <div class="sensor-card">
+                    <div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-seedling"></i></div><span class="sensor-tag">NUTRIENT</span></div>
+                    <h3>Phosphorus (P)</h3><div class="sensor-reading"><span id="phosphorusValue">24 ppm</span></div>
+                    <p class="sensor-description">Supports root development and energy transfer.</p>
+                </div>
+                <div class="sensor-card">
+                    <div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-wheat-awn"></i></div><span class="sensor-tag">NUTRIENT</span></div>
+                    <h3>Potassium (K)</h3><div class="sensor-reading"><span id="potassiumValue">118 ppm</span></div>
+                    <p class="sensor-description">Supports plant health and stress tolerance.</p>
+                </div>
+            </div>
+            <div class="panel" style="padding:22px;margin-top:18px">
+                <h3>NPK sensor information</h3>
+                <p>These are sample values for interface demonstration only. Actual NPK units, accuracy and interpretation depend on the selected sensor, calibration and soil-testing method. Do not use these sample values to decide fertilizer application.</p>
+            </div>
+        </section>
+
+        <!-- PADDY DISEASE MONITORING -->
+        <section class="section" id="disease">
+            <div class="section-heading"><div><span class="section-eyebrow">PLANT HEALTH</span><h2>Paddy Disease Detection</h2><p>Upload a paddy leaf image for a future image-analysis workflow.</p></div></div>
+            <div class="panel" style="padding:24px">
+                <div class="panel-heading"><div class="panel-icon"><i class="fa-solid fa-camera"></i></div><div><h3>Leaf Image Check</h3><p>Image upload interface — AI diagnosis is not connected yet.</p></div></div>
+                <label for="paddyLeafImage" style="display:block;margin:16px 0 8px;font-weight:600">Choose a paddy leaf image</label>
+                <input type="file" id="paddyLeafImage" accept="image/*">
+                <div id="leafImagePreview" style="margin-top:16px"></div>
+                <div class="mode-information" style="margin-top:18px"><i class="fa-solid fa-circle-info"></i><span>Image upload alone does not detect disease. A validated image-analysis model and expert confirmation are needed before showing a disease result.</span></div>
+                <p class="sensor-description" id="diseaseResult">No image analysis has been performed.</p>
+            </div>
+        </section>
+
+        <!-- PLANT GROWTH MONITORING -->
+        <section class="section" id="growth">
+            <div class="section-heading"><div><span class="section-eyebrow">CROP DEVELOPMENT</span><h2>Paddy Plant Growth Monitoring</h2><p>Example growth indicators for the demonstration field.</p></div></div>
+            <div class="sensor-grid">
+                <div class="sensor-card"><div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-ruler-vertical"></i></div><span class="sensor-tag">SAMPLE</span></div><h3>Plant Height</h3><div class="sensor-reading"><span id="plantHeight">32 cm</span></div><p class="sensor-description">Illustrative plant-height reading.</p></div>
+                <div class="sensor-card"><div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-calendar-days"></i></div><span class="sensor-tag">SAMPLE</span></div><h3>Growth Stage</h3><div class="sensor-reading"><span id="growthStage">Tillering</span></div><p class="sensor-description">Example paddy growth stage.</p></div>
+                <div class="sensor-card"><div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-images"></i></div><span class="sensor-tag">TRACKING</span></div><h3>Growth Records</h3><div class="sensor-reading"><span id="growthRecords">0</span></div><p class="sensor-description">Photo records added in this demo.</p></div>
+            </div>
+            <div class="panel" style="padding:22px;margin-top:18px"><h3>Growth tracking note</h3><p>Real-time growth measurement requires a suitable camera or distance sensor, consistent positioning and repeated observations. The values shown here are illustrative, not live plant measurements.</p></div>
+        </section>
+
+        <!-- ENVIRONMENTAL MONITORING -->
+        <section class="section" id="environment">
+            <div class="section-heading"><div><span class="section-eyebrow">FIELD CONDITIONS</span><h2>Environmental Monitoring</h2><p>Additional environmental indicators planned for the paddy field.</p></div></div>
+            <div class="sensor-grid">
+                <div class="sensor-card"><div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-droplet"></i></div><span class="sensor-tag">SAMPLE</span></div><h3>Leaf Wetness</h3><div class="sensor-reading"><span id="leafWetnessValue">35%</span></div><p class="sensor-description">Can help identify conditions that may favour some plant diseases.</p></div>
+                <div class="sensor-card"><div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-sun"></i></div><span class="sensor-tag">SAMPLE</span></div><h3>Light Intensity</h3><div class="sensor-reading"><span id="lightValue">18,000 lux</span></div><p class="sensor-description">Illustrative light-sensor reading.</p></div>
+                <div class="sensor-card"><div class="sensor-card-top"><div class="sensor-icon"><i class="fa-solid fa-vial"></i></div><span class="sensor-tag">SAMPLE</span></div><h3>Soil pH</h3><div class="sensor-reading"><span id="soilPhValue">6.5</span></div><p class="sensor-description">Illustrative soil acidity/alkalinity reading.</p></div>
+            </div>
+        </section>
+
+        <!-- 3D VIRTUAL FARM EMBEDDED IN THE UNIFIED DASHBOARD -->
+        <section class="section" id="virtualFarm">
+            <div class="section-heading"><div><span class="section-eyebrow">INTERACTIVE MODEL</span><h2>3D Virtual Paddy Farm</h2><p>Open and interact with the conceptual farm model inside this dashboard.</p></div></div>
+            <div class="panel" style="padding:12px;overflow:hidden">
+                <iframe src="virtual-farm.html" title="Smart Farming Nexus 3D Virtual Farm" loading="lazy" style="display:block;width:100%;height:760px;border:0;border-radius:12px;background:#071b14"></iframe>
+                <p class="sensor-description" style="padding:8px 10px">Simulation only — the 3D model is not connected to physical sensors or a pump.</p>
+            </div>
+        </section>
+
+        <!-- SMART ALERT CENTRE -->
+        <section class="section" id="alerts">
+            <div class="section-heading"><div><span class="section-eyebrow">FARM NOTIFICATIONS</span><h2>Smart Alert Centre</h2><p>Example alerts and guidance generated from demo values.</p></div></div>
+            <div class="panel" style="padding:22px">
+                <div id="alertList">
+                    <div class="mode-information"><i class="fa-solid fa-circle-info"></i><span>Demo mode is active. Alerts shown here are illustrative and are not sent to a farmer or mobile device.</span></div>
+                    <p class="sensor-description" id="moistureAlert">Moisture alert: waiting for the irrigation monitor.</p>
+                    <p class="sensor-description" id="nutrientAlert">NPK alert: sample nutrient readings only; no fertilizer recommendation is generated.</p>
+                    <p class="sensor-description" id="plantHealthAlert">Plant health alert: no validated disease analysis is connected.</p>
+                </div>
+            </div>
+        </section>
+
+
+                <!-- ANALYTICS -->
+
+        <section class="section" id="analytics">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">PERFORMANCE ANALYTICS</span>
+                    <h2>Soil Moisture History</h2>
+                    <p>Track soil moisture readings over time.</p>
+                </div>
+
+                <div class="chart-legend-note">
+                    <span class="legend-green"></span>
+                    Moisture History
+                </div>
+
+            </div>
+
+
+            <div class="panel chart-panel">
+
+                <div class="chart-top">
+
+                    <div>
+                        <h3>Moisture Trend</h3>
+                        <p>Live simulated sensor readings</p>
+                    </div>
+
+                    <div class="chart-current-value">
+                        <span>CURRENT MOISTURE</span>
+                        <strong id="chartCurrentMoisture">48%</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="chart-container">
+                    <canvas id="moistureChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SENSOR REPORTS -->
+
+        <section class="section" id="reports">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">RECORDED DATA</span>
+                    <h2>Sensor Reports</h2>
+                    <p>Review recorded virtual farm readings.</p>
+                </div>
+
+                <button class="hero-button" id="downloadReport"
+                    type="button">
+                    <i class="fa-solid fa-download"></i>
+                    Download CSV Report
+                </button>
+
+            </div>
+
+
+            <div class="panel report-panel">
+
+                <div class="report-summary">
+
+                    <div>
+                        <span class="small-label">TOTAL RECORDS</span>
+                        <h2 id="recordCount">0</h2>
+                    </div>
+
+                    <div>
+                        <span class="small-label">LATEST READING</span>
+                        <h2 id="reportLastUpdate">Not recorded</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="report-table-wrapper">
+
+                    <table class="report-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Moisture</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>Pump Status</th>
+                                <th>Mode</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reportTableBody">
+
+                            <tr>
+                                <td colspan="6">
+                                    No readings recorded yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="control-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Reports contain readings recorded during this browser
+                    session. They are not stored in a permanent database.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="section" id="about">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">ABOUT THE PROJECT</span>
+                    <h2>About Smart Farming Nexus</h2>
+                </div>
+            </div>
+
+
+            <div class="panel about-panel">
+
+                <div class="about-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+                <div class="about-content">
+
+                    <h3>Technology for Smarter Agriculture</h3>
+
+                    <p>
+                        Smart Farming Nexus is a web-based smart agriculture
+                        monitoring and irrigation demonstration project.
+                        It provides a dashboard for monitoring soil moisture,
+                        temperature and humidity, along with an interactive
+                        irrigation control system.
+                    </p>
+
+                    <p>
+                        The project demonstrates automatic sensor simulation,
+                        manual sensor adjustment, moisture-based irrigation
+                        decisions, groundwater reference monitoring and
+                        recorded sensor reports.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div>
+                <strong>
+                    <i class="fa-solid fa-seedling"></i>
+                    Smart Farming Nexus
+                </strong>
+
+                <p>Growing a smarter agricultural future.</p>
+            </div>
+
+            <span>Smart Farming Demo Project</span>
+
+        </footer>
+
+
+        <!-- DEMO NOTICE -->
+
+        <div class="demo-notice">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <p>
+                <strong>Simulation Notice:</strong>
+                All sensor readings, groundwater reference levels and
+                pump operations are simulated for demonstration purposes.
+                This project does not currently connect to physical sensors,
+                pumps or a permanent database.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="dashboard-script.js"></script>
+
+</body>
+</html>

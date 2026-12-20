@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Farming Nexus 3D Virtual Hardware Simulator">
+    <title>Smart Farming Nexus | 3D Virtual Lab</title>
+
+    <link rel="stylesheet" href="virtual-farm-style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- TOP NAVIGATION -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <h1>SMART FARMING NEXUS</h1>
+                <p>3D VIRTUAL HARDWARE LAB</p>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <span class="simulation-badge">
+                <span class="status-dot"></span>
+                SIMULATION MODE
+            </span>
+
+            <a href="index.html" class="back-link">
+                ← Dashboard
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="main-layout">
+
+        <!-- LEFT COMPONENT PANEL -->
+        <aside class="component-panel">
+
+            <div class="panel-heading">
+                <span>HARDWARE COMPONENTS</span>
+                <small>7 COMPONENTS</small>
+            </div>
+
+            <div class="component-list">
+
+                <div class="component-item active" data-component="esp32">
+                    <div class="component-icon">🟩</div>
+                    <div>
+                        <strong>ESP32 Controller</strong>
+                        <small>Main processing unit</small>
+                    </div>
+                    <span class="component-indicator"></span>
+                </div>
+
+                <div class="component-item" data-component="moisture">
+                    <div class="component-icon">💧</div>
+                    <div>
+                        <strong>Soil Moisture Sensor</strong>
+                        <small>Soil moisture detection</small>
+                    </div>
+                </div>
+
+                <div class="component-item" data-component="dht11">
+                    <div class="component-icon">🌡️</div>
+                    <div>
+                        <strong>DHT11 Sensor</strong>
+                        <small>Temperature and humidity</small>
+                    </div>
+                </div>
+
+                <div class="component-item" data-component="driver">
+                    <div class="component-icon">🔌</div>
+                    <div>
+                        <strong>Driver Module</strong>
+                        <small>Pump switching concept</small>
+                    </div>
+                </div>
+
+                <div class="component-item" data-component="pump">
+                    <div class="component-icon">⚙️</div>
+                    <div>
+                        <strong>Mini DC Pump</strong>
+                        <small>Water irrigation</small>
+                    </div>
+                </div>
+
+                <div class="component-item" data-component="wires">
+                    <div class="component-icon">〰️</div>
+                    <div>
+                        <strong>Connecting Wires</strong>
+                        <small>Electrical connections</small>
+                    </div>
+                </div>
+
+                <div class="component-item" data-component="power">
+                    <div class="component-icon">🔋</div>
+                    <div>
+                        <strong>Power Supply</strong>
+                        <small>System power source</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel-note">
+                <strong>About this model</strong>
+                <p>
+                    This is a virtual representation of the
+                    proposed Smart Farming Nexus hardware.
+                    No physical sensors or pump are connected.
+                </p>
+            </div>
+
+        </aside>
+
+        <!-- CENTER 3D VIEW -->
+        <section class="simulation-area">
+
+            <div class="scene-header">
+                <div>
+                    <h2>Isometric Farm Environment</h2>
+                    <p>Explore the proposed hardware architecture</p>
+                </div>
+
+                <div class="scene-actions">
+                    <button id="resetCamera">Reset View</button>
+                    <button id="toggleRotation">Pause Rotation</button>
+                </div>
+            </div>
+
+            <div id="scene-container">
+
+                <div class="scene-loading" id="sceneLoading">
+                    <div class="loading-spinner"></div>
+                    <p>Preparing 3D Virtual Farm...</p>
+                </div>
+
+                <div class="scene-label">
+                    <span class="status-dot"></span>
+                    LIVE 3D SIMULATION
+                </div>
+
+                <div class="scene-help">
+                    Drag to rotate · Scroll to zoom
+                </div>
+
+            </div>
+
+            <!-- SELECTED COMPONENT DETAILS -->
+            <div class="component-details">
+                <div>
+                    <small>SELECTED COMPONENT</small>
+                    <h3 id="selectedTitle">ESP32 Controller</h3>
+                    <p id="selectedDescription">
+                        Main controller responsible for receiving
+                        sensor readings and managing system operations.
+                    </p>
+                </div>
+
+                <span class="component-tag" id="selectedTag">
+                    MAIN CONTROLLER
+                </span>
+            </div>
+
+        </section>
+
+        <!-- RIGHT CONTROL PANEL -->
+        <aside class="control-panel">
+
+            <div class="panel-heading">
+                <span>SIMULATION CONTROL</span>
+            </div>
+
+            <div class="control-card">
+
+                <div class="control-title">
+                    <span>🌱 Soil Moisture</span>
+                    <strong id="moistureValue">22%</strong>
+                </div>
+
+                <input
+                    type="range"
+                    id="moistureSlider"
+                    min="0"
+                    max="100"
+                    value="22"
+                >
+
+                <div class="range-labels">
+                    <span>Dry</span>
+                    <span>Moist</span>
+                </div>
+
+            </div>
+
+            <div class="control-card">
+
+                <div class="control-title">
+                    <span>🎯 Irrigation Threshold</span>
+                    <strong id="thresholdValue">30%</strong>
+                </div>
+
+                <input
+                    type="range"
+                    id="thresholdSlider"
+                    min="10"
+                    max="80"
+                    value="30"
+                >
+
+            </div>
+
+            <div class="sensor-grid">
+
+                <div class="mini-card">
+                    <span>🌡️ Temperature</span>
+                    <strong id="temperatureValue">29.5°C</strong>
+                </div>
+
+                <div class="mini-card">
+                    <span>💨 Humidity</span>
+                    <strong id="humidityValue">56%</strong>
+                </div>
+
+            </div>
+
+            <div class="pump-card">
+
+                <div class="pump-heading">
+                    <span>⚙️ IRRIGATION PUMP</span>
+                    <span id="pumpStatus" class="pump-status off">
+                        OFF
+                    </span>
+                </div>
+
+                <p id="pumpMessage">
+                    Soil moisture is above the threshold.
+                </p>
+
+                <div class="water-flow-indicator" id="waterFlow">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+            <div class="simulation-buttons">
+                <button id="startSimulation" class="primary-button">
+                    ▶ Start Simulation
+                </button>
+
+                <button id="pauseSimulation" class="secondary-button">
+                    ⏸ Pause Simulation
+                </button>
+
+                <button id="resetSimulation" class="reset-button">
+                    ↻ Reset Simulation
+                </button>
+            </div>
+
+            <div class="connection-card">
+                <div class="connection-heading">
+                    <strong>System Connections</strong>
+                    <span class="connected-label">VIRTUAL</span>
+                </div>
+
+                <div class="connection-row">
+                    <span>ESP32</span>
+                    <span>Virtual model</span>
+                </div>
+
+                <div class="connection-row">
+                    <span>Wi-Fi</span>
+                    <span>Simulated</span>
+                </div>
+
+                <div class="connection-row">
+                    <span>Sensors</span>
+                    <span>Simulated</span>
+                </div>
+
+                <div class="connection-row">
+                    <span>Water Pump</span>
+                    <span>Simulated</span>
+                </div>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="footer">
+        SMART FARMING NEXUS · 3D VIRTUAL HARDWARE SIMULATOR
+        <span>Concept visualization – not connected to physical hardware.</span>
+    </footer>
+
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script type="module" src="virtual-farm-script.js"></script>
+</body>
+</html>
